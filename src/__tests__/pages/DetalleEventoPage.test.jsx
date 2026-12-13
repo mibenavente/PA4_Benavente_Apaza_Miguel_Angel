@@ -44,6 +44,7 @@ describe('DetalleEventoPage (Integración)', () => {
       >
         <Routes>
           <Route path="/eventos/:id" element={<DetalleEventoPage />} />
+          <Route path="/" element={<div>Inicio Miguni</div>} />
         </Routes>
       </MemoryRouter>
     );
@@ -126,5 +127,89 @@ describe('DetalleEventoPage (Integración)', () => {
     expect(
       await screen.findByText('El evento no tiene cupos disponibles')
     ).toBeInTheDocument();
+  });
+
+  test('cancela una inscripción después de confirmar el modal', async () => {
+    const user = userEvent.setup({ delay: null });
+    eventosService.obtenerEvento
+      .mockResolvedValueOnce(eventoBase)
+      .mockResolvedValueOnce({ ...eventoBase, inscritosCount: 0 });
+    inscripcionesService.listarInscripcionesPorEvento
+      .mockResolvedValueOnce([
+        { id: 1, eventoId: 4, participanteId: 1, fecha: '2026-12-12' },
+      ])
+      .mockResolvedValueOnce([]);
+    inscripcionesService.cancelarInscripcion.mockResolvedValue({});
+
+    renderDetalle();
+
+    expect(await screen.findByText('Valeria Mendoza')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Cancelar inscripción/i }));
+
+    expect(
+      await screen.findByText(/Deseas cancelar la inscripción/i)
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Sí, cancelar/i }));
+
+    await waitFor(() => {
+      expect(inscripcionesService.cancelarInscripcion).toHaveBeenCalledWith({
+        inscripcionId: 1,
+        eventoId: '4',
+      });
+      expect(
+        screen.getByText(/Inscripción cancelada correctamente/i)
+      ).toBeInTheDocument();
+    });
+
+    expect(
+      await screen.findByText(/No hay participantes inscritos/i)
+    ).toBeInTheDocument();
+  });
+
+  test('elimina el evento después de confirmar el modal y vuelve al inicio', async () => {
+    const user = userEvent.setup({ delay: null });
+    eventosService.obtenerEvento.mockResolvedValue(eventoBase);
+    eventosService.eliminarEvento.mockResolvedValue({});
+
+    renderDetalle();
+
+    expect(await screen.findByText('Taller Intensivo Cloud')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Eliminar evento/i }));
+    await user.click(await screen.findByRole('button', { name: /Sí, eliminar/i }));
+
+    await waitFor(() => {
+      expect(eventosService.eliminarEvento).toHaveBeenCalledWith('4');
+      expect(screen.getByText('Inicio Miguni')).toBeInTheDocument();
+    });
+  });
+
+  test('muestra el error de carga y permite reintentar', async () => {
+    const user = userEvent.setup({ delay: null });
+    eventosService.obtenerEvento
+      .mockRejectedValueOnce(new Error('Recurso no encontrado'))
+      .mockResolvedValueOnce(eventoBase);
+
+    renderDetalle();
+
+    expect(await screen.findByText('Recurso no encontrado')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Reintentar/i }));
+
+    expect(await screen.findByText('Taller Intensivo Cloud')).toBeInTheDocument();
+  });
+
+  test('deshabilita la inscripción cuando no hay participantes registrados', async () => {
+    participantesService.listarParticipantes.mockResolvedValue([]);
+    eventosService.obtenerEvento.mockResolvedValue(eventoBase);
+
+    renderDetalle();
+
+    expect(
+      await screen.findByText(/No hay participantes registrados todav/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Inscribir participante/i })
+    ).toBeDisabled();
   });
 });

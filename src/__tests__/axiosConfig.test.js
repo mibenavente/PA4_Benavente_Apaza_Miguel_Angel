@@ -20,4 +20,18 @@ describe('axiosConfig interceptor', () => {
       'No se pudo conectar con el servidor'
     );
   });
+
+  test('usa el mensaje del backend cuando está disponible', async () => {
+    await expect(
+      interceptorError({
+        response: { status: 400, data: { message: 'Datos inválidos' } },
+      })
+    ).rejects.toThrow('Datos inválidos');
+  });
+
+  test('usa un mensaje genérico para otros errores sin mensaje del backend', async () => {
+    await expect(
+      interceptorError({ response: { status: 400, data: {} } })
+    ).rejects.toThrow('Ocurrió un error inesperado');
+  });
 });
