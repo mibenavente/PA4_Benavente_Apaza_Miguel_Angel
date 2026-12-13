@@ -1,0 +1,292 @@
+:root {
+  /* Fondos */
+  --bg-primary: #04151F;
+  --bg-secondary: #183A37;
+  --bg-light: #EFD6AC;
+
+  /* Textos */
+  --text-primary: #EFD6AC;
+  --text-dark: #04151F;
+  --text-muted: #a89b7e;
+
+  /* Acentos */
+  --accent: #C44900;
+  --accent-hover: #a33b00;
+  --secondary: #432534;
+  --secondary-hover: #5a3246;
+
+  /* Bordes */
+  --border: #2a4a46;
+
+  /* Tipografías */
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Barlow Semi Condensed', sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.text-muted-vintage {
+  color: var(--text-muted) !important;
+}
+
+/* Navbar Vintage Charm */
+.navbar-miguni {
+  background-color: var(--bg-secondary);
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-miguni .navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+.navbar-miguni .navbar-brand span {
+  color: var(--accent);
+}
+
+.navbar-miguni .nav-link {
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-miguni .nav-link:hover {
+  background-color: rgba(196, 73, 0, 0.18);
+  color: #ffffff;
+}
+
+.navbar-miguni .nav-link.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.navbar-miguni .navbar-toggler {
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+/* Cards y contenedores */
+.card-vintage {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 0.65rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.card-vintage-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.panel-vintage {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 1.5rem;
+}
+
+/* Botones */
+.btn-miguni-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.btn-miguni-primary:hover,
+.btn-miguni-primary:focus {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+.btn-miguni-primary:disabled {
+  background-color: #7d360c;
+  border-color: #7d360c;
+  color: rgba(239, 214, 172, 0.7);
+}
+
+.btn-miguni-secondary {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.btn-miguni-secondary:hover,
+.btn-miguni-secondary:focus {
+  background-color: var(--secondary-hover);
+  border-color: var(--secondary-hover);
+  color: #ffffff;
+}
+
+.btn-miguni-outline {
+  background-color: transparent;
+  border: 1px solid var(--accent);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.btn-miguni-outline:hover,
+.btn-miguni-outline:focus {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Badges por tipo de evento (tres colores distintos) */
+.badge-tipo-conferencia {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.badge-tipo-taller {
+  background-color: var(--secondary);
+  color: var(--text-primary);
+  border: 1px solid #6e3e56;
+}
+
+.badge-tipo-seminario {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.badge-participante-estudiante {
+  background-color: #214e4a;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.badge-participante-docente {
+  background-color: var(--secondary);
+  color: var(--text-primary);
+  border: 1px solid #6e3e56;
+}
+
+/* Formularios */
+.form-label-vintage {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.form-control-vintage,
+.form-select-vintage {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  border: 2px solid var(--border);
+  font-weight: 500;
+}
+
+.form-control-vintage::placeholder {
+  color: #5b5142;
+}
+
+.form-control-vintage:focus,
+.form-select-vintage:focus {
+  background-color: #f7e6c7;
+  color: var(--text-dark);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(196, 73, 0, 0.28);
+}
+
+.form-control-vintage.is-invalid,
+.form-select-vintage.is-invalid {
+  border-color: #ff6b4a;
+}
+
+.invalid-feedback-vintage {
+  color: #ffb199;
+  font-size: 0.88rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Tablas */
+.table-vintage {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-primary);
+  --bs-table-border-color: var(--border);
+  --bs-table-hover-bg: rgba(239, 214, 172, 0.06);
+  --bs-table-hover-color: #ffffff;
+}
+
+.table-vintage thead th {
+  color: var(--bg-light);
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Alertas Vintage Charm */
+.alerta-vintage-success {
+  background-color: #164036;
+  border: 1px solid #2e7d67;
+  color: var(--bg-light);
+}
+
+.alerta-vintage-danger {
+  background-color: #4a1c24;
+  border: 1px solid var(--accent);
+  color: #ffe3d8;
+}
+
+.alerta-vintage-warning {
+  background-color: #432534;
+  border: 1px solid var(--accent);
+  color: var(--bg-light);
+}
+
+.alerta-vintage-info {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--bg-light);
+}
+
+/* Modal Vintage Charm */
+.modal-vintage-backdrop {
+  background-color: rgba(4, 21, 31, 0.78);
+}
+
+.modal-vintage-content {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.modal-vintage-content .modal-header,
+.modal-vintage-content .modal-footer {
+  border-color: var(--border);
+}
+
+.divider-vintage {
+  border-color: var(--border);
+  opacity: 0.85;
+}

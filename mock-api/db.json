@@ -1,0 +1,88 @@
+{
+  "eventos": [
+    {
+      "id": 1,
+      "titulo": "Conferencia de Inteligencia Artificial Aplicada",
+      "tipo": "conferencia",
+      "fecha": "2026-12-20",
+      "hora": "10:00",
+      "lugar": "Auditorio Principal - Pabellón A",
+      "descripcion": "Panorama actual de modelos generativos y su impacto en la ingeniería de software universitaria.",
+      "cupo": 80,
+      "inscritosCount": 0
+    },
+    {
+      "id": 2,
+      "titulo": "Taller de Desarrollo Frontend con React",
+      "tipo": "taller",
+      "fecha": "2026-12-22",
+      "hora": "15:00",
+      "lugar": "Laboratorio de Cómputo 3",
+      "descripcion": "Construcción de interfaces modernas con componentes reutilizables, hooks y consumo de APIs REST.",
+      "cupo": 25,
+      "inscritosCount": 0
+    },
+    {
+      "id": 3,
+      "titulo": "Seminario de Investigación y Redacción Científica",
+      "tipo": "seminario",
+      "fecha": "2027-01-10",
+      "hora": "09:30",
+      "lugar": "Sala Magna de Posgrado",
+      "descripcion": "Metodología para estructurar artículos científicos, citas y revisión por pares.",
+      "cupo": 40,
+      "inscritosCount": 0
+    },
+    {
+      "id": 4,
+      "titulo": "Taller Intensivo de Arquitectura Cloud",
+      "tipo": "taller",
+      "fecha": "2027-01-15",
+      "hora": "17:00",
+      "lugar": "Laboratorio de Redes 2",
+      "descripcion": "Sesión práctica de cupo reducido sobre contenedores, despliegue continuo y observabilidad.",
+      "cupo": 2,
+      "inscritosCount": 2
+    }
+  ],
+  "participantes": [
+    {
+      "id": 1,
+      "nombre": "Valeria Mendoza Ríos",
+      "email": "valeria.mendoza@continental.edu.pe",
+      "tipo": "estudiante"
+    },
+    {
+      "id": 2,
+      "nombre": "Carlos Huamán Quispe",
+      "email": "carlos.huaman@continental.edu.pe",
+      "tipo": "estudiante"
+    },
+    {
+      "id": 3,
+      "nombre": "Dra. Lucía Paredes Soto",
+      "email": "lucia.paredes@continental.edu.pe",
+      "tipo": "docente"
+    },
+    {
+      "id": 4,
+      "nombre": "Mg. Javier Rojas Salazar",
+      "email": "javier.rojas@continental.edu.pe",
+      "tipo": "docente"
+    }
+  ],
+  "inscripciones": [
+    {
+      "id": 1,
+      "eventoId": 4,
+      "participanteId": 1,
+      "fecha": "2026-12-12"
+    },
+    {
+      "id": 2,
+      "eventoId": 4,
+      "participanteId": 3,
+      "fecha": "2026-12-12"
+    }
+  ]
+}
