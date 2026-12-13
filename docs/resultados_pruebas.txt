@@ -1,0 +1,26 @@
+﻿
+> miguni@1.0.0 test
+> jest --no-color
+
+node.exe : PASS src/__tests__/axiosConfig.test.js (8.241 s)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/__test...st.js (8.241 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS src/__tests__/validaciones.test.js (9.091 s)
+PASS src/__tests__/services.test.js (9.059 s)
+PASS src/__tests__/components/EventoCard.test.jsx (9.599 s)
+PASS src/__tests__/components/ConfirmModal.test.jsx (9.874 s)
+PASS src/__tests__/components/EventoForm.test.jsx (10.484 s)
+PASS src/__tests__/pages/DetalleEventoPage.test.jsx (10.438 s)
+PASS src/__tests__/components/ParticipantesInscripcion.test.jsx (10.409 s)
+PASS src/__tests__/pages/InicioPage.test.jsx (10.891 s)
+PASS src/__tests__/pages/CrearEventoPage.test.jsx (10.961 s)
+
+Test Suites: 10 passed, 10 total
+Tests:       38 passed, 38 total
+Snapshots:   0 total
+Time:        17.583 s
+Ran all test suites.
