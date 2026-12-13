@@ -9,7 +9,7 @@
       "lugar": "Auditorio Principal - Pabellón A",
       "descripcion": "Panorama actual de modelos generativos y su impacto en la ingeniería de software universitaria.",
       "cupo": 80,
-      "inscritosCount": 0
+      "inscritosCount": 5
     },
     {
       "id": 2,
@@ -20,7 +20,7 @@
       "lugar": "Laboratorio de Cómputo 3",
       "descripcion": "Construcción de interfaces modernas con componentes reutilizables, hooks y consumo de APIs REST.",
       "cupo": 25,
-      "inscritosCount": 0
+      "inscritosCount": 2
     },
     {
       "id": 3,
@@ -31,7 +31,7 @@
       "lugar": "Sala Magna de Posgrado",
       "descripcion": "Metodología para estructurar artículos científicos, citas y revisión por pares.",
       "cupo": 40,
-      "inscritosCount": 0
+      "inscritosCount": 1
     },
     {
       "id": 4,
@@ -89,6 +89,54 @@
       "eventoId": 4,
       "participanteId": 3,
       "fecha": "2026-12-12"
+    },
+    {
+      "eventoId": 2,
+      "participanteId": 1,
+      "fecha": "2026-12-13",
+      "id": 3
+    },
+    {
+      "eventoId": 2,
+      "participanteId": 3,
+      "fecha": "2026-12-13",
+      "id": 4
+    },
+    {
+      "eventoId": 1,
+      "participanteId": 1,
+      "fecha": "2026-12-13",
+      "id": 5
+    },
+    {
+      "eventoId": 1,
+      "participanteId": 2,
+      "fecha": "2026-12-13",
+      "id": 6
+    },
+    {
+      "eventoId": 1,
+      "participanteId": 3,
+      "fecha": "2026-12-13",
+      "id": 7
+    },
+    {
+      "eventoId": 1,
+      "participanteId": 4,
+      "fecha": "2026-12-13",
+      "id": 8
+    },
+    {
+      "eventoId": 1,
+      "participanteId": 5,
+      "fecha": "2026-12-13",
+      "id": 9
+    },
+    {
+      "eventoId": 3,
+      "participanteId": 1,
+      "fecha": "2026-12-13",
+      "id": 10
     }
   ]
 }
