@@ -8,7 +8,7 @@ Documento de verificación funcional de la aplicación web **Miguni** (gestión 
 
 - **Precondiciones:** Backend (`npm run api`) y frontend (`npm run dev`) en ejecución.
 - **Datos de entrada:**
-  - Registro: Título `Seminario de Pruebas Software`, Tipo `seminario`, Fecha `2026-12-28`, Hora `18:00`, Lugar `Aula Magna 301`, Cupo `35`, Descripción `Sesión práctica de calidad de software.`
+  - Registro: Título `Seminario de Pruebas Software`, Tipo `seminario`, Fecha `2027-02-01`, Hora `18:00`, Lugar `Aula Magna 301`, Cupo `35`, Descripción `Sesión práctica de calidad de software.`
   - Edición: Título `Seminario Avanzado de Pruebas`, Cupo `40`.
 - **Pasos:**
   1. Navegar a `/eventos/nuevo` desde el enlace **Nuevo evento** de la barra superior.
@@ -18,7 +18,7 @@ Documento de verificación funcional de la aplicación web **Miguni** (gestión 
   5. Verificar en `/` que la tarjeta refleja los nuevos datos.
   6. Hacer clic en **Eliminar** en la tarjeta, confirmar en el modal **Sí, eliminar** y verificar que desaparece del listado.
 - **Resultado esperado:** El evento se crea, se actualiza con los valores precargados y se elimina únicamente tras la confirmación modal.
-- **Resultado obtenido:** Pendiente de verificación en ejecución en vivo.
+- **Resultado obtenido:** CUMPLE. Ejecutado el 2026-12-13 con el frontend y `json-server` activos. Se observó el mensaje «Evento registrado correctamente» y la tarjeta en `/`; el formulario de edición apareció precargado; se guardó «Seminario Avanzado de Pruebas» con cupo 40; el modal de confirmación se mostró antes de eliminar y, tras confirmar, apareció «fue eliminado correctamente» y la tarjeta desapareció del listado.
 
 ---
 
@@ -34,7 +34,7 @@ Documento de verificación funcional de la aplicación web **Miguni** (gestión 
   4. Ir a `/` y seleccionar **Ver detalle** en el evento #1.
   5. En **Inscribir participante**, seleccionar `Sofía Huarcaya (estudiante)` y hacer clic en **Inscribir participante**.
 - **Resultado esperado:** Se muestra el mensaje de inscripción exitosa, `Sofía Huarcaya` aparece en la sección **Inscritos** y los cupos disponibles disminuyen de `80 / 80` a `79 / 80`.
-- **Resultado obtenido:** Pendiente de verificación en ejecución en vivo.
+- **Resultado obtenido:** CUMPLE. Ejecutado el 2026-12-13. Tras registrar el participante se mostró «Participante registrado correctamente» y apareció en la tabla. En el detalle del evento #1, al inscribir a `Sofía Huarcaya` se mostró «Participante inscrito correctamente en el evento», la participante apareció en **Inscritos** y los cupos cambiaron de `80 / 80` a `79 / 80`.
 
 ---
 
@@ -47,7 +47,7 @@ Documento de verificación funcional de la aplicación web **Miguni** (gestión 
   2. Seleccionar nuevamente a `Sofía Huarcaya` en el selector **Participante**.
   3. Hacer clic en **Inscribir participante**.
 - **Resultado esperado:** Se bloquea la operación y se muestra la alerta con el mensaje exacto: `"Este participante ya está inscrito en el evento"`. El contador de inscritos no cambia.
-- **Resultado obtenido:** Pendiente de verificación en ejecución en vivo.
+- **Resultado obtenido:** CUMPLE. Ejecutado el 2026-12-13. Al reintentar la inscripción de `Sofía Huarcaya` en el evento #1 se bloqueó la operación y se mostró la alerta con el mensaje exacto «Este participante ya está inscrito en el evento».
 
 ---
 
@@ -61,4 +61,4 @@ Documento de verificación funcional de la aplicación web **Miguni** (gestión 
   3. Seleccionar `Carlos Huamán Quispe` en el selector de participantes.
   4. Hacer clic en **Inscribir participante**.
 - **Resultado esperado:** Se rechaza la inscripción y se muestra la alerta con el mensaje exacto: `"El evento no tiene cupos disponibles"`.
-- **Resultado obtenido:** Pendiente de verificación en ejecución en vivo.
+- **Resultado obtenido:** CUMPLE. Ejecutado el 2026-12-13. El detalle mostró `Cupos disponibles: 0 / 2 (2 inscritos)` y el indicador «Cupo lleno». Al intentar inscribir a `Carlos Huamán Quispe` se rechazó la operación con el mensaje exacto «El evento no tiene cupos disponibles».

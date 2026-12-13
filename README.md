@@ -52,6 +52,19 @@ Aplicación web desarrollada con **React** y **Vite** para la gestión integral 
 | `build` | `vite build` | Genera el paquete optimizado para producción en `dist/`. |
 | `test` | `jest` | Ejecuta las pruebas unitarias, de componentes, servicios e integración. |
 
+## Pruebas
+
+El proyecto incluye pruebas unitarias (utilidades), de componentes, de servicios (Axios mockeado) y de integración (páginas con servicios mockeados).
+
+```bash
+npm test
+```
+
+Los casos funcionales y su verificación se documentan en:
+
+- [`docs/casos_prueba.md`](docs/casos_prueba.md)
+- [`docs/resultados_pruebas.txt`](docs/resultados_pruebas.txt)
+
 ## Rutas de la aplicación
 
 | Ruta | Vista |

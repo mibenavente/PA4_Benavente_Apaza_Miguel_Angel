@@ -1,26 +1,61 @@
-﻿
-> miguni@1.0.0 test
-> jest --no-color
 
-node.exe : PASS src/__tests__/axiosConfig.test.js (8.241 s)
-At line:1 char:1
-+ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (PASS src/__test...st.js (8.241 s):String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-PASS src/__tests__/validaciones.test.js (9.091 s)
-PASS src/__tests__/services.test.js (9.059 s)
-PASS src/__tests__/components/EventoCard.test.jsx (9.599 s)
-PASS src/__tests__/components/ConfirmModal.test.jsx (9.874 s)
-PASS src/__tests__/components/EventoForm.test.jsx (10.484 s)
-PASS src/__tests__/pages/DetalleEventoPage.test.jsx (10.438 s)
-PASS src/__tests__/components/ParticipantesInscripcion.test.jsx (10.409 s)
-PASS src/__tests__/pages/InicioPage.test.jsx (10.891 s)
-PASS src/__tests__/pages/CrearEventoPage.test.jsx (10.961 s)
+> miguni@1.0.0 test
+> jest --no-color --ci
+
+PASS src/__tests__/axiosConfig.test.js
+PASS src/__tests__/services.test.js
+PASS src/__tests__/validaciones.test.js
+PASS src/__tests__/components/EventoCard.test.jsx
+PASS src/__tests__/components/ConfirmModal.test.jsx (5.085 s)
+PASS src/__tests__/components/ParticipantesInscripcion.test.jsx (5.169 s)
+PASS src/__tests__/pages/InicioPage.test.jsx (5.408 s)
+PASS src/__tests__/components/EventoForm.test.jsx (5.709 s)
+PASS src/__tests__/pages/CrearEventoPage.test.jsx (5.764 s)
+PASS src/__tests__/pages/DetalleEventoPage.test.jsx (5.786 s)
 
 Test Suites: 10 passed, 10 total
 Tests:       38 passed, 38 total
 Snapshots:   0 total
-Time:        17.583 s
+Time:        8.56 s, estimated 12 s
 Ran all test suites.
+
+================================================================================
+VERIFICACIÓN FUNCIONAL EN EJECUCIÓN (2026-12-13)
+================================================================================
+Entorno: Windows, Node.js y dependencias del proyecto. API simulada con
+json-server (mock-api/db.json) y frontend con Vite, ambos en ejecución local.
+Los datos iniciales se restauraron después de la verificación.
+La verificación de los cuatro flujos se realizó sobre la interfaz real en un
+navegador Chromium en modo headless, automatizando las mismas acciones que un
+usuario (llenar formularios, hacer clic, confirmar modales y leer alertas).
+
+PF-01 Crear, editar y eliminar un evento
+  - Evento creado: "Seminario de Pruebas Software"; se mostró "Evento
+    registrado correctamente." y la tarjeta apareció en /.
+  - Edición: el formulario se precargó con los datos actuales; se guardó
+    "Seminario Avanzado de Pruebas" con cupo 40 y se mostró "Evento
+    actualizado correctamente.".
+  - Eliminación: se mostró el modal "Eliminar evento" antes de borrar; al
+    confirmar "Sí, eliminar" apareció el mensaje de éxito y la tarjeta
+    desapareció del listado.
+  - Resultado obtenido: CUMPLE.
+
+PF-02 Registrar participante, inscribirlo y comprobar "Inscritos"
+  - Participante "Sofía Huarcaya" registrado; mensaje "Participante
+    registrado correctamente." y fila visible en la tabla.
+  - Inscripción en el evento #1 exitosa; apareció en "Inscritos" y los cupos
+    pasaron de 80 / 80 a 79 / 80.
+  - Resultado obtenido: CUMPLE.
+
+PF-03 Intentar una inscripción duplicada
+  - Al reenviar la inscripción de "Sofía Huarcaya" en el evento #1 se mostró
+    el mensaje exacto: "Este participante ya está inscrito en el evento".
+  - Resultado obtenido: CUMPLE.
+
+PF-04 Intentar una inscripción con cupo lleno
+  - El evento #4 mostró "Cupo lleno" y 0 / 2 cupos disponibles. Al intentar
+    inscribir a "Carlos Huamán Quispe" se mostró el mensaje exacto:
+    "El evento no tiene cupos disponibles".
+  - Resultado obtenido: CUMPLE.
+
+Resumen funcional: 4/4 casos aprobados.
