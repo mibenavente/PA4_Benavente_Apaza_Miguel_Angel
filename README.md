@@ -61,6 +61,12 @@ El proyecto incluye pruebas unitarias (utilidades), de componentes, de servicios
 npm test
 ```
 
+Para generar el reporte de cobertura:
+
+```bash
+npm test -- --coverage
+```
+
 Los casos funcionales y su verificación se documentan en:
 
 - [`docs/casos_prueba.md`](docs/casos_prueba.md)
@@ -97,9 +103,12 @@ miguni/
 │   │   ├── layout/
 │   │   └── participantes/
 │   ├── hooks/
-│   │   └── useEventos.js
+│   │   ├── useEventos.js
+│   │   └── useTheme.js
 │   ├── pages/
 │   ├── services/
+│   ├── styles/
+│   │   └── theme.css
 │   ├── utils/
 │   │   └── validaciones.js
 │   ├── App.jsx
