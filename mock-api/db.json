@@ -1,0 +1,14 @@
+{
+  "eventos": [
+    { "id": 1, "titulo": "Conferencia de Inteligencia Artificial", "tipo": "conferencia", "fecha": "2026-12-20", "lugar": "Auditorio Principal", "cupo": 100, "descripcion": "Panorama de aplicaciones de IA en la ingeniería." },
+    { "id": 2, "titulo": "Taller de React", "tipo": "taller", "fecha": "2026-12-22", "lugar": "Laboratorio 3", "cupo": 25, "descripcion": "Componentes, hooks y consumo de APIs REST." },
+    { "id": 3, "titulo": "Seminario de Control de Calidad", "tipo": "seminario", "fecha": "2027-01-10", "lugar": "Aula 204", "cupo": 40, "descripcion": "Gráficas de control y capacidad de proceso." }
+  ],
+  "participantes": [
+    { "id": 1, "nombre": "Ana Torres", "email": "ana@universidad.edu", "tipo": "estudiante" },
+    { "id": 2, "nombre": "Luis Quispe", "email": "luis@universidad.edu", "tipo": "docente" }
+  ],
+  "inscripciones": [
+    { "id": 1, "eventoId": 2, "participanteId": 1 }
+  ]
+}
