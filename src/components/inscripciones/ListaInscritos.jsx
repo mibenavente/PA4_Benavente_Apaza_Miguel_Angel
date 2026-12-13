@@ -18,7 +18,7 @@ export default function ListaInscritos({
           {inscritos.map((item) => (
             <div
               key={item.id}
-              className="list-group-item bg-transparent text-light px-0 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2"
+              className="list-group-item bg-transparent px-0 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2"
               style={{ borderColor: 'var(--border)' }}
             >
               <div>

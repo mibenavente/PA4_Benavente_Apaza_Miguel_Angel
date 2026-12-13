@@ -1,0 +1,98 @@
+/* ======================
+   TEMA CLARO (por defecto)
+   ====================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Fondos */
+  --bg-primary: #F8F1E3;
+  --bg-secondary: #EFD6AC;
+  --bg-light: #ffffff;
+  --bg-card: #ffffff;
+
+  /* Textos */
+  --text-primary: #04151F;
+  --text-secondary: #183A37;
+  --text-muted: #5c4a3a;
+  --text-dark: #04151F;
+
+  /* Acentos */
+  --accent: #C44900;
+  --accent-hover: #a33b00;
+  --secondary: #432534;
+  --secondary-hover: #5a3246;
+
+  /* Bordes y extras */
+  --border: #d4c4a0;
+  --shadow: rgba(4, 21, 31, 0.12);
+  --input-focus-bg: #ffffff;
+
+  /* Alertas */
+  --success-bg: #e3f2e9;
+  --success-border: #2e7d67;
+  --success-text: #164036;
+  --danger-bg: #fbe4dd;
+  --danger-border: #C44900;
+  --danger-text: #7a2b12;
+  --warning-bg: #fdf0d5;
+  --warning-border: #C44900;
+  --warning-text: #6b3b00;
+  --info-bg: #ffffff;
+  --info-border: #d4c4a0;
+  --info-text: #04151F;
+
+  /* Icono del botón de navegación móvil */
+  --navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2304151F' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+
+  /* Tipografías */
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Barlow Semi Condensed', sans-serif;
+}
+
+/* ======================
+   MODO OSCURO
+   ====================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Fondos */
+  --bg-primary: #04151F;
+  --bg-secondary: #183A37;
+  --bg-light: #EFD6AC;
+  --bg-card: #183A37;
+
+  /* Textos */
+  --text-primary: #EFD6AC;
+  --text-secondary: #d4c4a0;
+  --text-muted: #a89b7e;
+  --text-dark: #04151F;
+
+  /* Acentos */
+  --accent: #C44900;
+  --accent-hover: #a33b00;
+  --secondary: #432534;
+  --secondary-hover: #5a3246;
+
+  /* Bordes y extras */
+  --border: #2a4a46;
+  --shadow: rgba(0, 0, 0, 0.4);
+  --input-focus-bg: #f7e6c7;
+
+  /* Alertas */
+  --success-bg: #164036;
+  --success-border: #2e7d67;
+  --success-text: #EFD6AC;
+  --danger-bg: #4a1c24;
+  --danger-border: #C44900;
+  --danger-text: #ffe3d8;
+  --warning-bg: #432534;
+  --warning-border: #C44900;
+  --warning-text: #EFD6AC;
+  --info-bg: #183A37;
+  --info-border: #2a4a46;
+  --info-text: #EFD6AC;
+
+  /* Icono del botón de navegación móvil */
+  --navbar-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23EFD6AC' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}

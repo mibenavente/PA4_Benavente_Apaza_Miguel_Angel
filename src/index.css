@@ -1,34 +1,10 @@
-:root {
-  /* Fondos */
-  --bg-primary: #04151F;
-  --bg-secondary: #183A37;
-  --bg-light: #EFD6AC;
-
-  /* Textos */
-  --text-primary: #EFD6AC;
-  --text-dark: #04151F;
-  --text-muted: #a89b7e;
-
-  /* Acentos */
-  --accent: #C44900;
-  --accent-hover: #a33b00;
-  --secondary: #432534;
-  --secondary-hover: #5a3246;
-
-  /* Bordes */
-  --border: #2a4a46;
-
-  /* Tipografías */
-  --font-display: 'Oswald', sans-serif;
-  --font-body: 'Barlow Semi Condensed', sans-serif;
-}
-
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 1.05rem;
   min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -46,7 +22,8 @@ h1, h2, h3, h4, h5, h6,
 .navbar-miguni {
   background-color: var(--bg-secondary);
   border-bottom: 2px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 16px var(--shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .navbar-miguni .navbar-brand {
@@ -71,7 +48,7 @@ h1, h2, h3, h4, h5, h6,
 
 .navbar-miguni .nav-link:hover {
   background-color: rgba(196, 73, 0, 0.18);
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .navbar-miguni .nav-link.active {
@@ -85,14 +62,34 @@ h1, h2, h3, h4, h5, h6,
   color: var(--text-primary);
 }
 
+.navbar-miguni .navbar-toggler-icon {
+  background-image: var(--navbar-toggler-icon);
+}
+
+.btn-theme {
+  background-color: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-theme:hover,
+.btn-theme:focus {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 /* Cards y contenedores */
 .card-vintage {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-card);
   border: 1px solid var(--border);
   color: var(--text-primary);
   border-radius: 0.65rem;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    background-color 0.25s ease, color 0.25s ease;
 }
 
 .card-vintage-hover:hover {
@@ -101,10 +98,11 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .panel-vintage {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 0.65rem;
   padding: 1.5rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Botones */
@@ -124,15 +122,16 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .btn-miguni-primary:disabled {
-  background-color: #7d360c;
-  border-color: #7d360c;
-  color: rgba(239, 214, 172, 0.7);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-light);
+  opacity: 0.55;
 }
 
 .btn-miguni-secondary {
   background-color: var(--secondary);
   border-color: var(--secondary);
-  color: var(--text-primary);
+  color: var(--bg-light);
   font-weight: 600;
 }
 
@@ -165,8 +164,8 @@ h1, h2, h3, h4, h5, h6,
 
 .badge-tipo-taller {
   background-color: var(--secondary);
-  color: var(--text-primary);
-  border: 1px solid #6e3e56;
+  color: var(--bg-light);
+  border: 1px solid var(--secondary-hover);
 }
 
 .badge-tipo-seminario {
@@ -175,15 +174,20 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .badge-participante-estudiante {
-  background-color: #214e4a;
+  background-color: rgba(24, 58, 55, 0.18);
   color: var(--text-primary);
   border: 1px solid var(--border);
 }
 
 .badge-participante-docente {
   background-color: var(--secondary);
+  color: var(--bg-light);
+  border: 1px solid var(--secondary-hover);
+}
+
+/* Listas */
+.list-group-item {
   color: var(--text-primary);
-  border: 1px solid #6e3e56;
 }
 
 /* Formularios */
@@ -207,7 +211,7 @@ h1, h2, h3, h4, h5, h6,
 
 .form-control-vintage:focus,
 .form-select-vintage:focus {
-  background-color: #f7e6c7;
+  background-color: var(--input-focus-bg);
   color: var(--text-dark);
   border-color: var(--accent);
   box-shadow: 0 0 0 0.2rem rgba(196, 73, 0, 0.28);
@@ -215,11 +219,11 @@ h1, h2, h3, h4, h5, h6,
 
 .form-control-vintage.is-invalid,
 .form-select-vintage.is-invalid {
-  border-color: #ff6b4a;
+  border-color: var(--danger-border);
 }
 
 .invalid-feedback-vintage {
-  color: #ffb199;
+  color: var(--danger-text);
   font-size: 0.88rem;
   margin-top: 0.25rem;
   display: block;
@@ -230,12 +234,12 @@ h1, h2, h3, h4, h5, h6,
   --bs-table-bg: transparent;
   --bs-table-color: var(--text-primary);
   --bs-table-border-color: var(--border);
-  --bs-table-hover-bg: rgba(239, 214, 172, 0.06);
-  --bs-table-hover-color: #ffffff;
+  --bs-table-hover-bg: rgba(196, 73, 0, 0.08);
+  --bs-table-hover-color: var(--text-primary);
 }
 
 .table-vintage thead th {
-  color: var(--bg-light);
+  color: var(--text-primary);
   font-family: var(--font-display);
   font-weight: 500;
   text-transform: uppercase;
@@ -246,27 +250,27 @@ h1, h2, h3, h4, h5, h6,
 
 /* Alertas Vintage Charm */
 .alerta-vintage-success {
-  background-color: #164036;
-  border: 1px solid #2e7d67;
-  color: var(--bg-light);
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
 }
 
 .alerta-vintage-danger {
-  background-color: #4a1c24;
-  border: 1px solid var(--accent);
-  color: #ffe3d8;
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
 }
 
 .alerta-vintage-warning {
-  background-color: #432534;
-  border: 1px solid var(--accent);
-  color: var(--bg-light);
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
 }
 
 .alerta-vintage-info {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border);
-  color: var(--bg-light);
+  background-color: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: var(--info-text);
 }
 
 /* Modal Vintage Charm */
@@ -275,15 +279,28 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .modal-vintage-content {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-card);
   color: var(--text-primary);
   border: 1px solid var(--accent);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 36px var(--shadow);
 }
 
 .modal-vintage-content .modal-header,
 .modal-vintage-content .modal-footer {
   border-color: var(--border);
+}
+
+.modal-vintage-content .btn-close {
+  filter: none;
+  opacity: 0.7;
+}
+
+.modal-vintage-content .btn-close:hover {
+  opacity: 1;
+}
+
+[data-theme="dark"] .modal-vintage-content .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 .divider-vintage {

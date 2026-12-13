@@ -2,21 +2,22 @@
 > miguni@1.0.0 test
 > jest --no-color --ci
 
+PASS src/__tests__/validaciones.test.js
 PASS src/__tests__/axiosConfig.test.js
 PASS src/__tests__/services.test.js
-PASS src/__tests__/validaciones.test.js
-PASS src/__tests__/components/EventoCard.test.jsx
-PASS src/__tests__/components/ConfirmModal.test.jsx (5.085 s)
-PASS src/__tests__/components/ParticipantesInscripcion.test.jsx (5.169 s)
-PASS src/__tests__/pages/InicioPage.test.jsx (5.408 s)
-PASS src/__tests__/components/EventoForm.test.jsx (5.709 s)
-PASS src/__tests__/pages/CrearEventoPage.test.jsx (5.764 s)
-PASS src/__tests__/pages/DetalleEventoPage.test.jsx (5.786 s)
+PASS src/__tests__/components/ConfirmModal.test.jsx
+PASS src/__tests__/components/ThemeToggle.test.jsx (5.049 s)
+PASS src/__tests__/components/ParticipantesInscripcion.test.jsx (5.124 s)
+PASS src/__tests__/components/EventoCard.test.jsx (5.079 s)
+PASS src/__tests__/pages/InicioPage.test.jsx (5.227 s)
+PASS src/__tests__/pages/CrearEventoPage.test.jsx (5.616 s)
+PASS src/__tests__/pages/DetalleEventoPage.test.jsx (5.695 s)
+PASS src/__tests__/components/EventoForm.test.jsx (5.777 s)
 
-Test Suites: 10 passed, 10 total
-Tests:       38 passed, 38 total
+Test Suites: 11 passed, 11 total
+Tests:       39 passed, 39 total
 Snapshots:   0 total
-Time:        8.56 s, estimated 12 s
+Time:        8.368 s
 Ran all test suites.
 
 ================================================================================
@@ -25,7 +26,7 @@ VERIFICACIÓN FUNCIONAL EN EJECUCIÓN (2026-12-13)
 Entorno: Windows, Node.js y dependencias del proyecto. API simulada con
 json-server (mock-api/db.json) y frontend con Vite, ambos en ejecución local.
 Los datos iniciales se restauraron después de la verificación.
-La verificación de los cuatro flujos se realizó sobre la interfaz real en un
+La verificación de los flujos se realizó sobre la interfaz real en un
 navegador Chromium en modo headless, automatizando las mismas acciones que un
 usuario (llenar formularios, hacer clic, confirmar modales y leer alertas).
 
@@ -59,3 +60,14 @@ PF-04 Intentar una inscripción con cupo lleno
   - Resultado obtenido: CUMPLE.
 
 Resumen funcional: 4/4 casos aprobados.
+
+================================================================================
+VERIFICACIÓN DEL TEMA CLARO / OSCURO (2026-12-13)
+================================================================================
+  - La aplicación inició con data-theme="light", fondo crema (rgb(248, 241,
+    227)) y el botón mostró "🌙 Modo oscuro".
+  - Al hacer clic, el tema cambió a "dark", el fondo pasó a rgb(4, 21, 31) y
+    el botón mostró "☀️ Modo claro".
+  - Al volver a hacer clic, regresó a "light" y la preferencia quedó guardada
+    en localStorage con el valor "light".
+  - Resultado obtenido: CUMPLE.

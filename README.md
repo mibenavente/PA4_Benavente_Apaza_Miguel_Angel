@@ -8,6 +8,7 @@ Aplicación web desarrollada con **React** y **Vite** para la gestión integral 
 - **Gestión de participantes:** registro de estudiantes y docentes con validación de correo único y listado completo.
 - **Gestión de inscripciones:** inscripción desde el detalle del evento evitando duplicados y controlando el cupo disponible, además de cancelación con confirmación modal.
 - **Manejo centralizado de errores:** interceptores de Axios con mensajes claros en español ante fallos de red o respuestas HTTP (`404`, `500`).
+- **Tema claro y oscuro:** modo claro por defecto y botón en la barra de navegación para alternar, con la preferencia guardada en `localStorage`.
 
 ## Requisitos previos
 

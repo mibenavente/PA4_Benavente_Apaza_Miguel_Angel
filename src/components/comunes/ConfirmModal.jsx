@@ -26,7 +26,7 @@ export default function ConfirmModal({
             </h5>
             <button
               type="button"
-              className="btn-close btn-close-white"
+              className="btn-close"
               aria-label="Cerrar"
               onClick={onCancel}
               disabled={procesando}

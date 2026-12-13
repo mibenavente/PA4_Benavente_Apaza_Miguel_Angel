@@ -1,9 +1,23 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Miguni — Gestión de Eventos Universitarios</title>
+    <script>
+      (function () {
+        try {
+          var guardado = localStorage.getItem('theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            guardado === 'dark' ? 'dark' : 'light'
+          );
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

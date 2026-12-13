@@ -1,8 +1,9 @@
 import { NavLink, Link } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark navbar-miguni sticky-top mb-4">
+    <nav className="navbar navbar-expand-lg navbar-miguni sticky-top mb-4">
       <div className="container">
         <Link className="navbar-brand" to="/">
           MIG<span>UNI</span>
@@ -34,6 +35,9 @@ export default function Navbar() {
               <NavLink className="nav-link" to="/participantes">
                 Participantes
               </NavLink>
+            </li>
+            <li className="nav-item d-flex align-items-center mt-2 mt-lg-0">
+              <ThemeToggle />
             </li>
           </ul>
         </div>
