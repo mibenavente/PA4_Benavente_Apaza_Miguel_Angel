@@ -1,14 +1,13 @@
 {
-  "name": "evento-app",
+  "name": "miguni",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
     "api": "json-server --watch mock-api/db.json --port 3000",
-    "test": "jest",
-    "test:watch": "jest --watch"
+    "build": "vite build",
+    "test": "jest"
   },
   "dependencies": {
     "axios": "^1.7.2",
