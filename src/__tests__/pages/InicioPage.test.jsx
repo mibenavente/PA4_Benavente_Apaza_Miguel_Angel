@@ -63,6 +63,80 @@ describe('InicioPage (Integración)', () => {
     });
   });
 
+  test('elimina un evento después de confirmar el modal', async () => {
+    const user = userEvent.setup({ delay: null });
+    eventosService.listarEventos
+      .mockResolvedValueOnce(eventosMock)
+      .mockResolvedValueOnce([]);
+    eventosService.eliminarEvento.mockResolvedValue({});
+
+    render(
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <InicioPage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Conferencia de IA')).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole('button', { name: /Eliminar/i })[0]);
+
+    expect(await screen.findByText('Eliminar evento')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Sí, eliminar/i }));
+
+    await waitFor(() => {
+      expect(eventosService.eliminarEvento).toHaveBeenCalledWith(1);
+      expect(screen.getByText(/fue eliminado correctamente/i)).toBeInTheDocument();
+    });
+
+    expect(await screen.findByText(/No se encontraron eventos/i)).toBeInTheDocument();
+  });
+
+  test('muestra el error de la API y permite reintentar', async () => {
+    const user = userEvent.setup({ delay: null });
+    eventosService.listarEventos
+      .mockRejectedValueOnce(new Error('Error del servidor'))
+      .mockResolvedValueOnce(eventosMock);
+
+    render(
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <InicioPage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Error del servidor')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Reintentar/i }));
+
+    expect(await screen.findByText('Conferencia de IA')).toBeInTheDocument();
+  });
+
+  test('envía la búsqueda por título y el rango de fechas', async () => {
+    const user = userEvent.setup({ delay: null });
+    eventosService.listarEventos.mockResolvedValue(eventosMock);
+
+    render(
+      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <InicioPage />
+      </MemoryRouter>
+    );
+
+    await screen.findByText('Conferencia de IA');
+
+    await user.type(screen.getByLabelText(/Buscar por título/i), 'React');
+    await user.type(screen.getByLabelText(/^Desde$/i), '2026-12-01');
+    await user.type(screen.getByLabelText(/^Hasta$/i), '2026-12-31');
+
+    await waitFor(() => {
+      expect(eventosService.listarEventos).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          titulo: 'React',
+          fechaDesde: '2026-12-01',
+          fechaHasta: '2026-12-31',
+        })
+      );
+    });
+  });
+
   test('muestra mensaje y botón para crear el primer evento cuando la lista está vacía', async () => {
     eventosService.listarEventos.mockResolvedValue([]);
 
