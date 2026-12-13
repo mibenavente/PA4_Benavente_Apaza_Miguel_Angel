@@ -69,4 +69,21 @@ describe('validaciones.js', () => {
   test('obtenerFechaHoy retorna formato AAAA-MM-DD', () => {
     expect(obtenerFechaHoy()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
+
+  test('rechaza fecha inexistente, hora inválida, descripción larga y cupo no numérico', () => {
+    expect(validarEvento({ ...eventoValido, fecha: '2026-02-30' }).fecha).toMatch(
+      /formato válido/
+    );
+    expect(validarEvento({ ...eventoValido, hora: '25:00' }).hora).toMatch(/HH:MM/);
+    expect(
+      validarEvento({ ...eventoValido, descripcion: 'x'.repeat(501) }).descripcion
+    ).toMatch(/500/);
+    expect(validarEvento({ ...eventoValido, cupo: 'abc' }).cupo).toMatch(/entero/);
+  });
+
+  test('exige email cuando el campo está vacío', () => {
+    expect(
+      validarParticipante({ nombre: 'Ana', email: '', tipo: 'estudiante' }).email
+    ).toMatch(/obligatorio/);
+  });
 });

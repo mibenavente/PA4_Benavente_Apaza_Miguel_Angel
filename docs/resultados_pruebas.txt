@@ -2,22 +2,26 @@
 > miguni@1.0.0 test
 > jest --no-color --ci
 
-PASS src/__tests__/validaciones.test.js
+PASS src/__tests__/pages/NotFoundPage.test.jsx
+PASS src/__tests__/components/EventoCard.test.jsx
+PASS src/__tests__/components/ParticipantesInscripcion.test.jsx (5.281 s)
+PASS src/__tests__/components/ConfirmModal.test.jsx (5.257 s)
 PASS src/__tests__/axiosConfig.test.js
+PASS src/__tests__/components/ThemeToggle.test.jsx
+PASS src/__tests__/validaciones.test.js
 PASS src/__tests__/services.test.js
-PASS src/__tests__/components/ConfirmModal.test.jsx
-PASS src/__tests__/components/ThemeToggle.test.jsx (5.049 s)
-PASS src/__tests__/components/ParticipantesInscripcion.test.jsx (5.124 s)
-PASS src/__tests__/components/EventoCard.test.jsx (5.079 s)
-PASS src/__tests__/pages/InicioPage.test.jsx (5.227 s)
-PASS src/__tests__/pages/CrearEventoPage.test.jsx (5.616 s)
-PASS src/__tests__/pages/DetalleEventoPage.test.jsx (5.695 s)
-PASS src/__tests__/components/EventoForm.test.jsx (5.777 s)
+PASS src/__tests__/pages/EditarEventoPage.test.jsx (6.097 s)
+PASS src/__tests__/components/EventoForm.test.jsx (6.225 s)
+PASS src/__tests__/components/Comunes.test.jsx (6.394 s)
+PASS src/__tests__/pages/ParticipantesPage.test.jsx (6.532 s)
+PASS src/__tests__/pages/InicioPage.test.jsx (6.622 s)
+PASS src/__tests__/pages/CrearEventoPage.test.jsx (6.678 s)
+PASS src/__tests__/pages/DetalleEventoPage.test.jsx (6.887 s)
 
-Test Suites: 11 passed, 11 total
-Tests:       39 passed, 39 total
+Test Suites: 15 passed, 15 total
+Tests:       64 passed, 64 total
 Snapshots:   0 total
-Time:        8.368 s
+Time:        9.928 s
 Ran all test suites.
 
 ================================================================================
@@ -71,3 +75,22 @@ VERIFICACIÓN DEL TEMA CLARO / OSCURO (2026-12-13)
   - Al volver a hacer clic, regresó a "light" y la preferencia quedó guardada
     en localStorage con el valor "light".
   - Resultado obtenido: CUMPLE.
+
+================================================================================
+COBERTURA DE PRUEBAS (npm test -- --coverage)
+================================================================================
+File                      | % Stmts | % Branch | % Funcs | % Lines
+--------------------------|---------|----------|---------|--------
+All files                 |   92.59 |    79.42 |    85.1 |   93.77
+ api                      |    92.3 |      100 |      50 |    92.3
+ components/comunes       |     100 |    89.47 |     100 |     100
+ components/eventos       |   93.93 |    80.59 |      90 |   96.77
+ components/inscripciones |     100 |    93.93 |     100 |     100
+ components/layout        |     100 |      100 |     100 |     100
+ components/participantes |   85.18 |    57.14 |   85.71 |      88
+ hooks                    |   91.66 |    61.53 |      90 |   94.11
+ pages                    |   88.69 |    71.87 |   72.22 |   89.69
+ services                 |     100 |    54.83 |     100 |     100
+ utils                    |   95.77 |    93.42 |     100 |   97.1
+
+Resultado: 15 suites y 64 pruebas aprobadas.
