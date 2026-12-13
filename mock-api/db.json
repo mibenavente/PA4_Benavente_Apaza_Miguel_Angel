@@ -69,6 +69,12 @@
       "nombre": "Mg. Javier Rojas Salazar",
       "email": "javier.rojas@continental.edu.pe",
       "tipo": "docente"
+    },
+    {
+      "nombre": "Federico Flores",
+      "email": "fflores@gmail.com",
+      "tipo": "docente",
+      "id": 5
     }
   ],
   "inscripciones": [
